@@ -1,0 +1,86 @@
+<svg viewBox="0 0 900 620" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif">
+  <rect width="900" height="620" fill="#ffffff"/>
+
+  <text x="450" y="32" text-anchor="middle" font-size="20" font-weight="bold" fill="#1a1a1a">Industrial Knowledge Copilot — Architecture</text>
+
+  <!-- Ingestion path -->
+  <text x="40" y="70" font-size="13" font-weight="bold" fill="#555">INGESTION (offline, run once / on update)</text>
+
+  <rect x="40" y="85" width="140" height="55" rx="8" fill="#e8f0fe" stroke="#4a78c4"/>
+  <text x="110" y="108" text-anchor="middle" font-size="12">PDFs</text>
+  <text x="110" y="124" text-anchor="middle" font-size="10" fill="#555">SOPs, logs, reports,</text>
+  <text x="110" y="136" text-anchor="middle" font-size="10" fill="#555">manuals</text>
+
+  <rect x="220" y="85" width="140" height="55" rx="8" fill="#e8f0fe" stroke="#4a78c4"/>
+  <text x="290" y="108" text-anchor="middle" font-size="12">Text Extraction</text>
+  <text x="290" y="124" text-anchor="middle" font-size="10" fill="#555">pdfplumber</text>
+
+  <rect x="400" y="85" width="140" height="55" rx="8" fill="#e8f0fe" stroke="#4a78c4"/>
+  <text x="470" y="108" text-anchor="middle" font-size="12">Chunking</text>
+  <text x="470" y="124" text-anchor="middle" font-size="10" fill="#555">800 chars, 150 overlap</text>
+
+  <rect x="580" y="85" width="140" height="55" rx="8" fill="#e8f0fe" stroke="#4a78c4"/>
+  <text x="650" y="108" text-anchor="middle" font-size="12">Embedding Model</text>
+  <text x="650" y="124" text-anchor="middle" font-size="10" fill="#555">all-MiniLM-L6-v2 (free)</text>
+
+  <rect x="760" y="85" width="100" height="55" rx="8" fill="#dcefe0" stroke="#3c9a5b"/>
+  <text x="810" y="108" text-anchor="middle" font-size="12">ChromaDB</text>
+  <text x="810" y="124" text-anchor="middle" font-size="10" fill="#555">vector store</text>
+
+  <line x1="180" y1="112" x2="220" y2="112" stroke="#888" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="360" y1="112" x2="400" y2="112" stroke="#888" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="540" y1="112" x2="580" y2="112" stroke="#888" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="720" y1="112" x2="760" y2="112" stroke="#888" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Divider -->
+  <line x1="40" y1="180" x2="860" y2="180" stroke="#ccc" stroke-dasharray="4,4"/>
+
+  <!-- Query path -->
+  <text x="40" y="215" font-size="13" font-weight="bold" fill="#555">QUERY (live, every question)</text>
+
+  <rect x="40" y="230" width="130" height="55" rx="8" fill="#fff3e0" stroke="#d98c2b"/>
+  <text x="105" y="253" text-anchor="middle" font-size="12">User Question</text>
+  <text x="105" y="269" text-anchor="middle" font-size="10" fill="#555">Streamlit chat UI</text>
+
+  <rect x="210" y="230" width="150" height="55" rx="8" fill="#fff3e0" stroke="#d98c2b"/>
+  <text x="285" y="253" text-anchor="middle" font-size="12">Embed Question</text>
+  <text x="285" y="269" text-anchor="middle" font-size="10" fill="#555">same model as above</text>
+
+  <rect x="400" y="230" width="160" height="55" rx="8" fill="#dcefe0" stroke="#3c9a5b"/>
+  <text x="480" y="253" text-anchor="middle" font-size="12">ChromaDB Search</text>
+  <text x="480" y="269" text-anchor="middle" font-size="10" fill="#555">top-4 similar chunks</text>
+
+  <rect x="600" y="230" width="160" height="55" rx="8" fill="#fde8ec" stroke="#c2436b"/>
+  <text x="680" y="253" text-anchor="middle" font-size="12">LLM Answer Gen</text>
+  <text x="680" y="269" text-anchor="middle" font-size="10" fill="#555">Groq (free tier)</text>
+
+  <line x1="170" y1="257" x2="210" y2="257" stroke="#888" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="360" y1="257" x2="400" y2="257" stroke="#888" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="560" y1="257" x2="600" y2="257" stroke="#888" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- feedback from chroma to ingestion db -->
+  <line x1="480" y1="230" x2="810" y2="140" stroke="#3c9a5b" stroke-width="1.5" stroke-dasharray="3,3" marker-end="url(#arrow)"/>
+  <text x="650" y="200" font-size="10" fill="#3c9a5b">reads from same vector store</text>
+
+  <rect x="370" y="340" width="160" height="70" rx="8" fill="#f3e8fd" stroke="#7e4ac9"/>
+  <text x="450" y="365" text-anchor="middle" font-size="12">Cited Answer</text>
+  <text x="450" y="382" text-anchor="middle" font-size="10" fill="#555">+ source doc</text>
+  <text x="450" y="396" text-anchor="middle" font-size="10" fill="#555">+ page number</text>
+
+  <line x1="680" y1="285" x2="450" y2="340" stroke="#888" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="370" y="450" width="160" height="55" rx="8" fill="#fff3e0" stroke="#d98c2b"/>
+  <text x="450" y="473" text-anchor="middle" font-size="12">Displayed in UI</text>
+  <text x="450" y="489" text-anchor="middle" font-size="10" fill="#555">Streamlit chat window</text>
+
+  <line x1="450" y1="410" x2="450" y2="450" stroke="#888" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <text x="40" y="560" font-size="11" fill="#777">Legend: blue = ingestion steps · orange = query/UI steps · green = storage · pink = generation · purple = output</text>
+  <text x="40" y="580" font-size="11" fill="#777">All components are free / open-source except the LLM call, which uses Groq's free API tier.</text>
+
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#888"/>
+    </marker>
+  </defs>
+</svg>
